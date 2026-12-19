@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>XYZ HR Assistant</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg viewBox='0 0 48 48' xmlns='http://www.w3.org/2000/svg' role='img' aria-label='XYZ'%3E%3Crect width='48' height='48' rx='12' fill='%230c0b0d'/%3E%3Crect x='1' y='1' width='46' height='46' rx='11' fill='none' stroke='%23b3172b' stroke-opacity='.55' stroke-width='1.5'/%3E%3Cpath d='M33 9 L15 31' stroke='%23e0243a' stroke-width='5.5' stroke-linecap='round'/%3E%3Cpath d='M15 9 L33 31' stroke='%23ffffff' stroke-width='5.5' stroke-linecap='round'/%3E%3Ccircle cx='24' cy='20' r='2.6' fill='%230c0b0d'/%3E%3Ctext x='24' y='42' text-anchor='middle' font-family='Segoe UI,Arial,sans-serif' font-size='8.5' font-weight='800' letter-spacing='1.6' fill='%23ffffff'%3EXYZ%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#0c0b0d; --panel:#151317; --panel2:#1d1a1f; --line:#2c2529;
+  --red:#8e0f1f; --red2:#b3172b; --red-soft:#3a1218;
+  --text:#ece7e8; --muted:#a39a9d;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  background:var(--bg); color:var(--text);
+  font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",Arial,sans-serif;
+  display:flex; justify-content:center;
+}
+.app{
+  width:100%; max-width:760px; height:100%;
+  display:flex; flex-direction:column;
+  background:var(--panel); border-inline:1px solid var(--line);
+}
+header{
+  display:flex; align-items:center; justify-content:space-between; gap:12px;
+  padding:14px 18px; padding-top:max(14px, env(safe-area-inset-top));
+  background:linear-gradient(135deg,#4a0a14,var(--red));
+  border-bottom:1px solid #000;
+}
+.brand{display:flex; align-items:center; gap:12px}
+.logo{
+  width:48px;height:48px;border-radius:12px;flex:0 0 auto;
+  box-shadow:0 2px 10px rgba(0,0,0,.45);
+}
+.logo svg{display:block;width:100%;height:100%}
+.brand h1{font-size:17px;font-weight:700}
+.brand p{font-size:12px;opacity:.8;margin-top:2px}
+#langBtn{
+  background:rgba(0,0,0,.35); color:#fff; border:1px solid rgba(255,255,255,.35);
+  padding:8px 14px; border-radius:20px; cursor:pointer; font:inherit; font-size:13px;
+}
+#langBtn:hover{background:rgba(0,0,0,.6)}
+#chips{
+  display:grid; grid-template-columns:repeat(4,1fr); gap:8px; padding:12px 14px;
+  background:var(--panel2); border-bottom:1px solid var(--line);
+}
+.chip{
+  background:var(--red-soft); color:var(--text);
+  border:1px solid var(--red); border-radius:10px; padding:9px 6px; min-height:42px;
+  font:inherit; font-size:13px; line-height:1.3; text-align:center; cursor:pointer;
+}
+.chip:hover,.chip:focus-visible{background:var(--red); outline:none}
+#chat{flex:1; overflow-y:auto; padding:16px; display:flex; flex-direction:column; gap:10px}
+.msg{max-width:86%; padding:10px 14px; border-radius:16px; line-height:1.75; font-size:14.5px; word-wrap:break-word}
+.bot{background:var(--panel2); border:1px solid var(--line); align-self:flex-start; border-end-start-radius:4px}
+.user{background:var(--red); color:#fff; align-self:flex-end; border-end-end-radius:4px}
+.msg ul{padding-inline-start:20px; margin:6px 0}
+.msg li{margin:3px 0}
+.msg a{color:#ff8a98}
+.msg b{color:#ffb3bc}
+.big{display:block; font-size:22px; font-weight:700; color:#fff; margin:6px 0}
+.note{display:block; font-size:12px; color:var(--muted); margin-top:6px}
+.choices{display:flex; flex-wrap:wrap; gap:7px; margin-top:10px}
+.choices.grid{display:grid; grid-template-columns:repeat(3,1fr)}
+.choice{
+  background:var(--red-soft); color:var(--text); border:1px solid var(--red);
+  border-radius:12px; padding:8px 12px; font:inherit; font-size:13px; cursor:pointer;
+}
+.choice:hover:not(:disabled){background:var(--red2)}
+.choice:disabled{opacity:.45; cursor:default}
+.typing{display:flex; gap:4px; padding:14px}
+.typing i{width:7px;height:7px;border-radius:50%;background:var(--muted);animation:b 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes b{0%,80%,100%{opacity:.25}40%{opacity:1}}
+form{
+  display:flex; gap:8px; padding:12px 14px; padding-bottom:max(12px, env(safe-area-inset-bottom));
+  background:var(--panel2); border-top:1px solid var(--line);
+}
+input{
+  flex:1; background:var(--bg); color:var(--text); border:1px solid var(--line);
+  border-radius:22px; padding:11px 16px; font:inherit; font-size:14.5px; min-width:0;
+}
+input:focus{outline:none; border-color:var(--red2)}
+#send{
+  background:var(--red); color:#fff; border:none; border-radius:22px; padding:0 20px;
+  font:inherit; font-weight:600; cursor:pointer;
+}
+#send:hover{background:var(--red2)}
+.foot{text-align:center; font-size:11px; color:var(--muted); padding:0 10px 8px; background:var(--panel2)}
+button:focus-visible{outline:2px solid #ff8a98; outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.typing i{animation:none;opacity:.6}}
+@media (max-width:480px){.msg{max-width:94%} #chips{grid-template-columns:repeat(3,1fr); gap:6px; padding:10px} .chip{font-size:12px; padding:8px 4px; min-height:38px}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="brand">
+      <div class="logo"><svg viewBox='0 0 48 48' xmlns='http://www.w3.org/2000/svg' role='img' aria-label='XYZ'><rect width='48' height='48' rx='12' fill='#0c0b0d'/><rect x='1' y='1' width='46' height='46' rx='11' fill='none' stroke='#b3172b' stroke-opacity='.55' stroke-width='1.5'/><path d='M33 9 L15 31' stroke='#e0243a' stroke-width='5.5' stroke-linecap='round'/><path d='M15 9 L33 31' stroke='#ffffff' stroke-width='5.5' stroke-linecap='round'/><circle cx='24' cy='20' r='2.6' fill='#0c0b0d'/><text x='24' y='42' text-anchor='middle' font-family='Segoe UI,Arial,sans-serif' font-size='8.5' font-weight='800' letter-spacing='1.6' fill='#ffffff'>XYZ</text></svg></div>
+      <div><h1 id="title"></h1><p id="subtitle"></p></div>
+    </div>
+    <button id="langBtn" type="button"></button>
+  </header>
+  <nav id="chips" aria-label="topics"></nav>
+  <main id="chat" aria-live="polite"></main>
+  <form id="form" autocomplete="off">
+    <input id="input" type="text" enterkeyhint="send">
+    <button id="send" type="submit"></button>
+  </form>
+  <div class="foot" id="foot"></div>
+</div>
+
+<script>
+/* ================= TEXTS ================= */
+const MONTHS = {
+  ar:["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"],
+  en:["January","February","March","April","May","June","July","August","September","October","November","December"]
+};
+
+const T = {
+ar:{
+  dir:"rtl", langBtn:"English", title:"مساعد الموارد البشرية", subtitle:"شركة XYZ",
+  placeholder:"اكتب سؤالك هنا...", send:"إرسال",
+  foot:"الإجابات استرشادية، ولأي تفاصيل أكتر كلم الموارد البشرية.",
+  chips:{leave:"رصيد الإجازات", hours:"ساعات العمل", breaks:"فترات البريك", bonus:"موعد البونص السنوي",
+    reeval:"إعادة التقييم", sat:"أوفر تايم السبت", daily:"الأوفر تايم اليومي", places:"أماكن هتحتاجها",
+    ethics:"ميثاق الأخلاقيات", contact:"أرقام التليفونات", safety:"تعليمات السلامة", mission:"نبذة عن الشركة"},
+  welcome:"أهلاً بيك في شركة <b>XYZ</b> 👋<br>أنا مساعد الموارد البشرية. اسألني عن الإجازات، المواعيد، الأوفر تايم، البونص وأي حاجة تانية، أو اختار من الأزرار اللي فوق.",
+  fallback:"مش متأكد إني فهمت قصدك 🤔 جرب تختار موضوع من الأزرار اللي فوق، أو اسأل عن: الإجازات، ساعات الشغل، البريك، البونص، التقييم، الأوفر تايم، الأماكن اللي هتحتاجها، نبذة عن الشركة.",
+  greet:"أهلاً وسهلاً! أقدر أساعدك في إيه؟",
+  hours:`<b>مواعيد العمل:</b><ul><li>من الأحد للخميس: من <b>8:00 ص</b> لحد <b>5:30 م</b></li><li>السبت: إجازة، ولو اتطلب منك تشتغل بيكون من <b>8:00 ص</b> لحد <b>4:00 م</b></li><li>الجمعة: إجازة أسبوعية</li></ul>`,
+  breaks:`<b>فترات البريك:</b><ul><li>البريك الأول: الساعة <b>11:35 ص</b> لمدة <b>45 دقيقة</b></li><li>البريك التاني: الساعة <b>2:45 م</b> لمدة <b>20 دقيقة</b></li></ul>`,
+  askMonth:"اتعينت في أنهي شهر؟", askSalary:"المرتب بتاعك كام؟ اكتبه كرقم (مثلاً 12000)",
+  badSalary:"محتاج رقم صحيح للمرتب، مثلاً 12000. جرب تكتبه تاني.",
+  badMonth:"مش قادر أحدد الشهر، اختار من الأزرار أو اكتب اسم الشهر أو رقمه (1-12).",
+  askCat:"عشان أحسب رصيدك صح، إنت تبع أنهي فئة؟",
+  cat5:"عاملين ضمن الـ 5%", cat30:"مكمل 10 سنين تأمين أو سنه 50 سنة فأكتر", catStd:"عامل",
+  askFirst:"هل دي أول سنة ليك في الشركة؟", yes:"أيوه، أول سنة", no:"لأ، مش أول سنة",
+  askMonthJoin:"اتعينت في أنهي شهر؟ (أنا بحسب بالشهور بس)",
+  leaveRes:(a,acc,m,mj)=>`<b>رصيد إجازاتك:</b><ul><li>الرصيد السنوي: <b>${a} يوم</b></li><li>شهر التعيين: <b>${mj}</b></li><li>الشهور اللي عدّت في سنة الإجازات الحالية: <b>${m}</b></li></ul>اللي استحقيته لحد الشهر الحالي:<span class="big">${acc} يوم</span><span class="note">الحساب: (${a} ÷ 12) × ${m} شهر. اخصم منه الأيام اللي خدتها فعلاً.</span>`,
+  bonusRes:(mj,mb)=>`لو اتعينت في <b>${mj}</b>، البونص السنوي بيتصرف يوم:<span class="big">20 ${mb}</span><span class="note">البونص بيكون يوم 20 من الشهر اللي بعد شهر التعيين.</span>`,
+  reevalRes:(mj,me,ms)=>`لو اتعينت في <b>${mj}</b>:<ul><li>إعادة التقييم بتكون بعد 3 شهور من شهر التعيين، يعني في شهر <b>${me}</b></li><li>التغيير بيظهر في مرتب شهر:</li></ul><span class="big">${ms}</span>`,
+  satRes:(s,v)=>`أوفر تايم السبت لمرتب <b>${s}</b>:<span class="big">${v}</span>`,
+  dailyRes:(s,a,b,v)=>`الأوفر تايم اليومي لمرتب <b>${s}</b>:<ul><li>الجزء النهاري (× 1.5 × 1.35): <b>${a}</b></li><li>الجزء الليلي (× 1.7): <b>${b}</b></li></ul>الإجمالي:<span class="big">${v}</span>`,
+  ethics:`<b>ميثاق الأخلاقيات:</b><ul><li>الاحترام المتبادل بين كل الزملاء من غير أي تمييز</li><li>الأمانة والنزاهة في كل التعاملات</li><li>سرية بيانات الشركة والعملاء والزملاء</li><li>الالتزام بمواعيد الشغل والقوانين الداخلية</li><li>تجنب تضارب المصالح وإبلاغ الإدارة بأي حالة</li><li>الحفاظ على ممتلكات الشركة وترشيد استخدامها</li><li>الإبلاغ عن أي مخالفة عن طريق الموارد البشرية</li></ul>`,
+  contact:`<b>أرقام مهمة (أرقام تجريبية):</b><ul><li>الموارد البشرية: <a href="tel:0100000101">0100 000 0101</a> (داخلي 101)</li><li>الأمن: <a href="tel:0100000102">0100 000 0102</a> (داخلي 102)</li><li>العيادة: <a href="tel:0100000103">0100 000 0103</a> (داخلي 103)</li><li>الصيانة: <a href="tel:0100000104">0100 000 0104</a> (داخلي 104)</li><li>الـ IT (الدعم الفني): <a href="tel:0100000105">0100 000 0105</a> (داخلي 105)</li></ul>`,
+  places:`<b>أماكن هتحتاجها (بيانات تجريبية):</b><ul><li><b>العيادة:</b> الدور الأرضي، جنب البوابة الرئيسية</li><li><b>المطعم:</b> الدور الأول في المبنى الإداري</li><li><b>البوفيه:</b> الدور الأرضي جنب الاستقبال، وبوفيه تاني جنب صالة الإنتاج</li><li><b>أماكن التدخين:</b> الفناء الخلفي جنب البوابة رقم 2 بس، والتدخين ممنوع جوه المباني</li></ul>`,
+  safety:`<b>تعليمات السلامة:</b><ul><li>لبس معدات الوقاية المناسبة لمكانك طول وقت الشغل</li><li>ممنوع التدخين خارج الأماكن المخصصة</li><li>خلي ممرات الطوارئ ومخارج الحريق فاضية دايماً</li><li>اعرف مكان طفايات الحريق وإزاي تستخدمها</li><li>أي ماكينة فيها عطل، وقّفها وبلغ الصيانة فوراً</li><li>في حالة الحريق: اضغط الإنذار واخرج على نقطة التجمع ومتستخدمش الأسانسير</li><li>أي إصابة بلغ العيادة والمشرف على طول</li></ul>`,
+  mission:`<b>نبذة عن الشركة</b><br>تأسست شركة XYZ عام <b>2010</b>، وتضم اليوم أكثر من <b>6000</b> عامل يعملون بروح الفريق الواحد.<br><br><b>الفروع (4 فروع):</b><ul><li>داخل جمهورية مصر العربية: الإسكندرية والقاهرة</li><li>خارج مصر: لندن وتركيا</li></ul><b>الرؤية</b><br>أن نكون الشركة الرائدة في مجال عملنا على المستويين الإقليمي والعالمي، ونرسّخ معايير جديدة للجودة والابتكار، ونبني بيئة عمل تصنع قادة المستقبل وتُمكّن كل فرد من تحقيق أقصى إمكاناته.<br><br><b>الرسالة</b><br>نلتزم بتقديم منتجات وخدمات استثنائية تفوق توقعات عملائنا، من خلال فريق عمل محترف وشغوف، وقيم راسخة من النزاهة والالتزام والتعاون والتحسين المستمر، لنحقق نموًا مستدامًا ونصنع قيمة حقيقية لعملائنا وعامليننا ومجتمعنا.`
+},
+en:{
+  dir:"ltr", langBtn:"عربي", title:"HR Assistant", subtitle:"XYZ Company",
+  placeholder:"Type your question here...", send:"Send",
+  foot:"Answers are for guidance. For full details, contact HR.",
+  chips:{leave:"Leave balance", hours:"Working hours", breaks:"Break times", bonus:"Yearly bonus date",
+    reeval:"Re-evaluation", sat:"Saturday overtime", daily:"Daily overtime", places:"Places you'll need",
+    ethics:"Code of ethics", contact:"Contacts", safety:"Safety instructions", mission:"About the company"},
+  welcome:"Welcome to <b>XYZ</b> 👋<br>I'm the HR assistant. Ask me about leaves, schedules, overtime, bonus and more, or pick a topic from the buttons above.",
+  fallback:"I'm not sure I got that 🤔 Try a topic from the buttons above, or ask about: leaves, working hours, breaks, bonus, re-evaluation, overtime, places you'll need, about the company.",
+  greet:"Hello! How can I help you?",
+  hours:`<b>Working hours:</b><ul><li>Sunday to Thursday: <b>8:00 AM</b> to <b>5:30 PM</b></li><li>Saturday: day off, and if you are asked to work it is <b>8:00 AM</b> to <b>4:00 PM</b></li><li>Friday: weekly day off</li></ul>`,
+  breaks:`<b>Break times:</b><ul><li>First break: <b>11:35 AM</b> for <b>45 minutes</b></li><li>Second break: <b>2:45 PM</b> for <b>20 minutes</b></li></ul>`,
+  askMonth:"Which month did you join?", askSalary:"What is your salary? Type it as a number (e.g. 12000)",
+  badSalary:"I need a valid salary number, e.g. 12000. Please try again.",
+  badMonth:"I couldn't tell the month. Pick a button, or type the month name or number (1-12).",
+  askCat:"To calculate your balance correctly, which category do you belong to?",
+  cat5:"Part of the 5% group", cat30:"Completed 10 years of insurance or age 50+", catStd:"Worker",
+  askFirst:"Is this your first year in the company?", yes:"Yes, first year", no:"No, not first year",
+  askMonthJoin:"Which month did you join? (I count in months only)",
+  leaveRes:(a,acc,m,mj)=>`<b>Your leave balance:</b><ul><li>Annual entitlement: <b>${a} days</b></li><li>Joining month: <b>${mj}</b></li><li>Months passed in the current leave year: <b>${m}</b></li></ul>Earned up to the current month:<span class="big">${acc} days</span><span class="note">Calculation: (${a} ÷ 12) × ${m} months. Subtract the days you've already taken.</span>`,
+  bonusRes:(mj,mb)=>`If you joined in <b>${mj}</b>, your yearly bonus is paid on:<span class="big">20 ${mb}</span><span class="note">The bonus is paid on the 20th of the month after your joining month.</span>`,
+  reevalRes:(mj,me,ms)=>`If you joined in <b>${mj}</b>:<ul><li>Re-evaluation is 3 months after the joining month, i.e. in <b>${me}</b></li><li>The change shows in the salary of:</li></ul><span class="big">${ms}</span>`,
+  satRes:(s,v)=>`Saturday overtime for a salary of <b>${s}</b>:<span class="big">${v}</span>`,
+  dailyRes:(s,a,b,v)=>`Daily overtime for a salary of <b>${s}</b>:<ul><li>Day part (× 1.5 × 1.35): <b>${a}</b></li><li>Night part (× 1.7): <b>${b}</b></li></ul>Total:<span class="big">${v}</span>`,
+  ethics:`<b>Code of ethics:</b><ul><li>Respect every colleague, with no discrimination</li><li>Act with honesty and integrity</li><li>Keep company, client and colleague data confidential</li><li>Follow working hours and internal policies</li><li>Avoid conflicts of interest and report any case</li><li>Protect company property and use it responsibly</li><li>Report violations through HR</li></ul>`,
+  contact:`<b>Important numbers (demo):</b><ul><li>HR: <a href="tel:0100000101">0100 000 0101</a> (ext. 101)</li><li>Security: <a href="tel:0100000102">0100 000 0102</a> (ext. 102)</li><li>Clinic: <a href="tel:0100000103">0100 000 0103</a> (ext. 103)</li><li>Maintenance: <a href="tel:0100000104">0100 000 0104</a> (ext. 104)</li><li>IT support: <a href="tel:0100000105">0100 000 0105</a> (ext. 105)</li></ul>`,
+  places:`<b>Places you'll need (demo data):</b><ul><li><b>Clinic:</b> ground floor, next to the main gate</li><li><b>Restaurant:</b> first floor of the administration building</li><li><b>Buffet:</b> ground floor next to reception, and a second one next to the production hall</li><li><b>Smoking areas:</b> back yard next to Gate 2 only; smoking is not allowed inside buildings</li></ul>`,
+  safety:`<b>Safety instructions:</b><ul><li>Wear the protective equipment required for your area at all times</li><li>No smoking outside designated areas</li><li>Keep emergency routes and fire exits clear</li><li>Know where fire extinguishers are and how to use them</li><li>If a machine is faulty, stop it and call Maintenance immediately</li><li>In a fire: press the alarm, go to the assembly point, and never use elevators</li><li>Report any injury to the clinic and your supervisor right away</li></ul>`,
+  mission:`<b>About the company</b><br>XYZ was founded in <b>2010</b> and today brings together more than <b>6000</b> workers united by one team spirit.<br><br><b>Branches (4):</b><ul><li>In Egypt: Alexandria and Cairo</li><li>Outside Egypt: London and Turkey</li></ul><b>Our vision</b><br>To be the leading company in our field, regionally and globally, setting new standards for quality and innovation, and building a workplace that shapes future leaders and empowers every person to reach their full potential.<br><br><b>Our mission</b><br>To deliver exceptional products and services that exceed our customers' expectations, through a professional and passionate team and firm values of integrity, commitment, teamwork and continuous improvement, achieving sustainable growth and creating real value for our customers, our workers and our community.`
+}};
+
+/* ================= HELPERS ================= */
+let lang = "ar";
+let pending = null;
+let queue = Promise.resolve();
+const $ = id => document.getElementById(id);
+const t = k => T[lang][k];
+
+const esc = s => s.replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const num = n => Number(n).toLocaleString("en-US", {maximumFractionDigits:2});
+
+function norm(s){
+  return s.toLowerCase()
+    .replace(/[\u064B-\u065F\u0670]/g,"")
+    .replace(/[أإآ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه")
+    .replace(/ؤ/g,"و").replace(/ئ/g,"ي");
+}
+function westernDigits(s){
+  return s.replace(/[٠-٩]/g, d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d))
+          .replace(/[۰-۹]/g, d=>"۰۱۲۳۴۵۶۷۸۹".indexOf(d))
+          .replace(/٫/g,".").replace(/٬/g,"");
+}
+function parseNum(s){
+  const m = westernDigits(s).replace(/,/g,"").match(/\d+(\.\d+)?/);
+  const v = m ? parseFloat(m[0]) : NaN;
+  return v > 0 ? v : NaN;
+}
+const MONTH_KEYS = ["يناي","فبرا","مارس","ابري","مايو","يوني","يولي","اغسط","سبتم","اكتو","نوفم","ديسم"];
+const MONTH_EN = ["jan","feb","mar","apr","may","jun","jul","aug","sep","oct","nov","dec"];
+function parseMonth(s){
+  const n = norm(westernDigits(s)).trim();
+  if(/^\d{1,2}$/.test(n)){ const v=+n; return v>=1&&v<=12 ? v : null; }
+  for(let i=0;i<12;i++){ if(n.includes(MONTH_KEYS[i]) || n.includes(MONTH_EN[i])) return i+1; }
+  return null;
+}
+
+/* ================= CHAT UI ================= */
+function addUser(text){
+  const d=document.createElement("div"); d.className="msg user"; d.innerHTML=esc(text);
+  $("chat").appendChild(d); scroll();
+}
+function scroll(){ const c=$("chat"); c.scrollTop=c.scrollHeight; }
+
+function say(html, choices, grid){
+  queue = queue.then(()=>new Promise(res=>{
+    const typing=document.createElement("div");
+    typing.className="msg bot typing"; typing.innerHTML="<i></i><i></i><i></i>";
+    $("chat").appendChild(typing); scroll();
+    setTimeout(()=>{
+      typing.remove();
+      const d=document.createElement("div"); d.className="msg bot"; d.innerHTML=html;
+      if(choices && choices.length){
+        const box=document.createElement("div"); box.className="choices"+(grid?" grid":"");
+        choices.forEach(c=>{
+          const b=document.createElement("button"); b.type="button"; b.className="choice"; b.textContent=c.label;
+          b.onclick=()=>{ box.querySelectorAll("button").forEach(x=>x.disabled=true); addUser(c.label); queue=queue.then(()=>{c.fn();}); };
+          box.appendChild(b);
+        });
+        d.appendChild(box);
+      }
+      $("chat").appendChild(d); scroll(); res();
+    }, 450);
+  }));
+}
+
+function monthChoices(fn){
+  return MONTHS[lang].map((name,i)=>({label:name, fn:()=>fn(i+1)}));
+}
+
+/* ================= FLOWS ================= */
+/* Leave: category -> (first year? only for regular worker) -> joining month (always) */
+function startLeave(){
+  pending={type:"leave",step:"cat"};
+  say(t("askCat"),[
+    {label:t("catStd"), fn:()=>leaveCat("std")},
+    {label:t("cat30"),  fn:()=>leaveCat("30")},
+    {label:t("cat5"),   fn:()=>leaveCat("45")}
+  ]);
+}
+function leaveCat(c){
+  pending={type:"leave",step:"first",cat:c};
+  if(c==="std"){
+    say(t("askFirst"),[
+      {label:t("yes"), fn:()=>leaveFirst(true)},
+      {label:t("no"),  fn:()=>leaveFirst(false)}
+    ]);
+  } else {
+    // 30 or 45 days groups: no first-year question, go straight to the joining month
+    pending.first=null;
+    askLeaveMonth();
+  }
+}
+function leaveFirst(first){
+  pending.first=first;
+  askLeaveMonth();
+}
+function askLeaveMonth(){
+  pending.step="month";
+  say(t("askMonthJoin"), monthChoices(leaveMonth), true);
+}
+function leaveMonth(m){ pending.month=m; leaveCalc(); }
+function leaveCalc(){
+  const {cat,first,month}=pending;
+  const cur=new Date().getMonth()+1;
+  const annual = cat==="45"?45 : cat==="30"?30 : (first?15:21);
+  const months=((cur-month)%12+12)%12;   // months passed since the joining month (leave year)
+  const acc=Math.round(annual/12*months*100)/100;
+  const mj=MONTHS[lang][month-1];
+  pending=null;
+  say(T[lang].leaveRes(annual,num(acc),months,mj));
+}
+
+function startMonthFlow(type){
+  pending={type,step:"month"};
+  say(t("askMonth"), monthChoices(m=>monthDone(type,m)), true);
+}
+function monthDone(type,m){
+  pending=null;
+  const names=MONTHS[lang];
+  if(type==="bonus"){
+    say(T[lang].bonusRes(names[m-1], names[m%12]));
+  } else {
+    const me=names[(m-1+3)%12], ms=names[(m-1+4)%12];
+    say(T[lang].reevalRes(names[m-1], me, ms));
+  }
+}
+
+function startSalary(type){
+  pending={type,step:"salary"};
+  say(t("askSalary"));
+}
+function salaryDone(type,s){
+  pending=null;
+  const rate=s/210;
+  if(type==="sat"){
+    say(T[lang].satRes(num(s), num(rate*8*1.35)));
+  } else {
+    const a=rate*1.5*1.35, b=rate*1.7;   // a = day part, b = night part
+    say(T[lang].dailyRes(num(s), num(a), num(b), num(a+b)));
+  }
+}
+
+/* ================= INTENTS ================= */
+const INTENTS = [
+  {id:"ot",      kw:["اوفر","اضافي","overtime"," ot ","extra pay"]},
+  {id:"places",  kw:["فين","مكان","اماكن","موقع","مطعم","بوفيه","كافيتريا","تدخين","مدخنين","where","location","restaurant","buffet","cafeteria","canteen","smoking"]},
+  {id:"leave",   kw:["اجاز","رصيد","leave","vacation","balance","annual","days off"]},
+  {id:"breaks",  kw:["بريك","استراح","راحه","فطار","غدا","break","lunch","rest"]},
+  {id:"bonus",   kw:["بونص","مكاف","حافز","bonus"]},
+  {id:"reeval",  kw:["تقييم","تقيم","زياده","علاوه","evaluation","review","raise","increase","reeval"]},
+  {id:"hours",   kw:["ساعات","مواعيد","دوام","ميعاد","شغل","hours","schedule","shift","working","time"]},
+  {id:"ethics",  kw:["اخلاق","ميثاق","سلوك","ethic","conduct"]},
+  {id:"contact", kw:["تليفون","رقم","ارقام","اتصال","امن","عياد","صيانه","موارد","اي تي","دعم فني","contact","phone","number","security","clinic","maintenance","hr "," it ","support"]},
+  {id:"safety",  kw:["سلامه","طوار","safety","emergency","fire","حريق"]},
+  {id:"mission", kw:["رويه","رساله","هدف","نبذه","فروع","فرع","تاسس","عن الشركه","mission","vision","about","branch","founded"]},
+  {id:"greet",   kw:["ازيك","اهلا","مرحبا","سلام","صباح","مساء","hello","hi ","hey","good morning"]}
+];
+function detect(n){
+  n=" "+n+" ";
+  for(const it of INTENTS){ if(it.kw.some(k=>n.includes(k))) return it.id; }
+  return null;
+}
+function run(id, n){
+  pending=null;
+  switch(id){
+    case "ot":
+      if(n.includes("سبت")||n.includes("saturday")) startSalary("sat"); else startSalary("daily"); break;
+    case "leave": startLeave(); break;
+    case "breaks": say(t("breaks")); break;
+    case "bonus": startMonthFlow("bonus"); break;
+    case "reeval": startMonthFlow("reeval"); break;
+    case "hours": say(t("hours")); break;
+    case "places": say(t("places")); break;
+    case "ethics": say(t("ethics")); break;
+    case "contact": say(t("contact")); break;
+    case "safety": say(t("safety")); break;
+    case "mission": say(t("mission")); break;
+    case "greet": say(t("greet")); break;
+  }
+}
+
+/* ================= INPUT HANDLING ================= */
+function handle(text){
+  text=text.trim(); if(!text) return;
+  addUser(text);
+  const n=norm(text);
+  if(pending){
+    if(pending.step==="salary"){
+      const v=parseNum(text);
+      if(!isNaN(v) && !/[a-z\u0600-\u06FF]{3,}/i.test(n.replace(/\d/g,""))){ salaryDone(pending.type,v); return; }
+      const id=detect(n); if(id){ run(id,n); return; }
+      say(t("badSalary")); return;
+    }
+    if(pending.step==="month"){
+      const m=parseMonth(text);
+      if(m){
+        if(pending.type==="leave") leaveMonth(m); else monthDone(pending.type,m);
+        return;
+      }
+      const id=detect(n); if(id){ run(id,n); return; }
+      say(t("badMonth")); return;
+    }
+    if(pending.step==="cat" || pending.step==="first"){
+      const id=detect(n);
+      if(pending.step==="first"){
+        if(/^(نعم|ايوه|اه|ايوا|yes|y)$/.test(n.trim())){ leaveFirst(true); return; }
+        if(/^(لا|لأ|no|n)$/.test(n.trim())){ leaveFirst(false); return; }
+      }
+      if(id && id!=="leave"){ run(id,n); return; }
+      pending.step==="cat" ? startLeave() : leaveCat(pending.cat);
+      return;
+    }
+  }
+  const id=detect(n);
+  if(id) run(id,n); else say(t("fallback"));
+}
+
+/* ================= RENDER / LANGUAGE ================= */
+function renderStatic(){
+  const L=T[lang];
+  document.documentElement.lang=lang; document.documentElement.dir=L.dir;
+  $("title").textContent=L.title; $("subtitle").textContent=L.subtitle;
+  $("langBtn").textContent=L.langBtn;
+  $("input").placeholder=L.placeholder; $("send").textContent=L.send; $("foot").textContent=L.foot;
+  const chips=$("chips"); chips.innerHTML="";
+  Object.entries(L.chips).forEach(([id,label])=>{
+    const b=document.createElement("button"); b.type="button"; b.className="chip"; b.textContent=label;
+    b.onclick=()=>{ addUser(label); queue=queue.then(()=>run(id==="sat"||id==="daily"?"ot":id, id==="sat"?"saturday سبت":"")); };
+    chips.appendChild(b);
+  });
+}
+function resetChat(){
+  pending=null; queue=Promise.resolve();
+  $("chat").innerHTML="";
+  say(t("welcome"));
+}
+$("langBtn").onclick=()=>{ lang = lang==="ar" ? "en" : "ar"; renderStatic(); resetChat(); };
+$("form").onsubmit=e=>{ e.preventDefault(); const v=$("input").value; $("input").value=""; handle(v); };
+
+renderStatic(); resetChat();
+</script>
+</body>
+</html>
