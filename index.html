@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>XYZ HR Assistant</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg viewBox='0 0 48 48' xmlns='http://www.w3.org/2000/svg' role='img' aria-label='XYZ'%3E%3Crect width='48' height='48' rx='12' fill='%230c0b0d'/%3E%3Crect x='1' y='1' width='46' height='46' rx='11' fill='none' stroke='%23b3172b' stroke-opacity='.55' stroke-width='1.5'/%3E%3Cpath d='M33 9 L15 31' stroke='%23e0243a' stroke-width='5.5' stroke-linecap='round'/%3E%3Cpath d='M15 9 L33 31' stroke='%23ffffff' stroke-width='5.5' stroke-linecap='round'/%3E%3Ccircle cx='24' cy='20' r='2.6' fill='%230c0b0d'/%3E%3Ctext x='24' y='42' text-anchor='middle' font-family='Segoe UI,Arial,sans-serif' font-size='8.5' font-weight='800' letter-spacing='1.6' fill='%23ffffff'%3EXYZ%3C/text%3E%3C/svg%3E">
+<title>RUBYRED HR Assistant</title>
+<link rel="icon" type="image/png" href="Pic/logooo.png">
 <style>
 :root{
   --bg:#0c0b0d; --panel:#151317; --panel2:#1d1a1f; --line:#2c2529;
@@ -31,10 +31,12 @@ header{
 }
 .brand{display:flex; align-items:center; gap:12px}
 .logo{
-  width:48px;height:48px;border-radius:12px;flex:0 0 auto;
+  width:50px;height:50px;border-radius:12px;flex:0 0 auto;overflow:hidden;
+  background:#fff; padding:4px;
   box-shadow:0 2px 10px rgba(0,0,0,.45);
 }
-.logo svg{display:block;width:100%;height:100%}
+.logo img{display:block;width:100%;height:100%;object-fit:contain}
+.logo svg{display:block;width:100%;height:100%;margin:-4px;width:calc(100% + 8px);height:calc(100% + 8px)}
 .brand h1{font-size:17px;font-weight:700}
 .brand p{font-size:12px;opacity:.8;margin-top:2px}
 #langBtn{
@@ -98,7 +100,7 @@ button:focus-visible{outline:2px solid #ff8a98; outline-offset:2px}
 <div class="app">
   <header>
     <div class="brand">
-      <div class="logo"><svg viewBox='0 0 48 48' xmlns='http://www.w3.org/2000/svg' role='img' aria-label='XYZ'><rect width='48' height='48' rx='12' fill='#0c0b0d'/><rect x='1' y='1' width='46' height='46' rx='11' fill='none' stroke='#b3172b' stroke-opacity='.55' stroke-width='1.5'/><path d='M33 9 L15 31' stroke='#e0243a' stroke-width='5.5' stroke-linecap='round'/><path d='M15 9 L33 31' stroke='#ffffff' stroke-width='5.5' stroke-linecap='round'/><circle cx='24' cy='20' r='2.6' fill='#0c0b0d'/><text x='24' y='42' text-anchor='middle' font-family='Segoe UI,Arial,sans-serif' font-size='8.5' font-weight='800' letter-spacing='1.6' fill='#ffffff'>XYZ</text></svg></div>
+      <div class="logo"><img src="Pic/logooo.png" alt="RUBYRED" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><svg style="display:none" viewBox='0 0 48 48' xmlns='http://www.w3.org/2000/svg' role='img' aria-label='RUBYRED'><rect width='48' height='48' rx='12' fill='#0c0b0d'/><rect x='1' y='1' width='46' height='46' rx='11' fill='none' stroke='#b3172b' stroke-opacity='.55' stroke-width='1.5'/><path d='M16 33 V9 H25 A7.5 7.5 0 0 1 25 24 H16' fill='none' stroke='#ffffff' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/><path d='M25 24 L33 33' stroke='#e0243a' stroke-width='5.5' stroke-linecap='round'/><text x='24' y='43' text-anchor='middle' font-family='Segoe UI,Arial,sans-serif' font-size='6.4' font-weight='800' letter-spacing='.9' fill='#ffffff'>RUBYRED</text></svg></div>
       <div><h1 id="title"></h1><p id="subtitle"></p></div>
     </div>
     <button id="langBtn" type="button"></button>
@@ -121,13 +123,13 @@ const MONTHS = {
 
 const T = {
 ar:{
-  dir:"rtl", langBtn:"English", title:"مساعد الموارد البشرية", subtitle:"شركة XYZ",
+  dir:"rtl", langBtn:"English", title:"مساعد الموارد البشرية", subtitle:"شركة روبيرد",
   placeholder:"اكتب سؤالك هنا...", send:"إرسال",
   foot:"الإجابات استرشادية، ولأي تفاصيل أكتر كلم الموارد البشرية.",
   chips:{leave:"رصيد الإجازات", hours:"ساعات العمل", breaks:"فترات البريك", bonus:"موعد البونص السنوي",
     reeval:"إعادة التقييم", sat:"أوفر تايم السبت", daily:"الأوفر تايم اليومي", places:"أماكن هتحتاجها",
     ethics:"ميثاق الأخلاقيات", contact:"أرقام التليفونات", safety:"تعليمات السلامة", mission:"نبذة عن الشركة"},
-  welcome:"أهلاً بيك في شركة <b>XYZ</b> 👋<br>أنا مساعد الموارد البشرية. اسألني عن الإجازات، المواعيد، الأوفر تايم، البونص وأي حاجة تانية، أو اختار من الأزرار اللي فوق.",
+  welcome:"أهلاً بيك في شركة <b>روبيرد</b> 👋<br>أنا مساعد الموارد البشرية. اسألني عن الإجازات، المواعيد، الأوفر تايم، البونص وأي حاجة تانية، أو اختار من الأزرار اللي فوق.",
   fallback:"مش متأكد إني فهمت قصدك 🤔 جرب تختار موضوع من الأزرار اللي فوق، أو اسأل عن: الإجازات، ساعات الشغل، البريك، البونص، التقييم، الأوفر تايم، الأماكن اللي هتحتاجها، نبذة عن الشركة.",
   greet:"أهلاً وسهلاً! أقدر أساعدك في إيه؟",
   hours:`<b>مواعيد العمل:</b><ul><li>من الأحد للخميس: من <b>8:00 ص</b> لحد <b>5:30 م</b></li><li>السبت: إجازة، ولو اتطلب منك تشتغل بيكون من <b>8:00 ص</b> لحد <b>4:00 م</b></li><li>الجمعة: إجازة أسبوعية</li></ul>`,
@@ -145,19 +147,19 @@ ar:{
   satRes:(s,v)=>`أوفر تايم السبت لمرتب <b>${s}</b>:<span class="big">${v}</span>`,
   dailyRes:(s,a,b,v)=>`الأوفر تايم اليومي لمرتب <b>${s}</b>:<ul><li>الجزء النهاري (× 1.5 × 1.35): <b>${a}</b></li><li>الجزء الليلي (× 1.7): <b>${b}</b></li></ul>الإجمالي:<span class="big">${v}</span>`,
   ethics:`<b>ميثاق الأخلاقيات:</b><ul><li>الاحترام المتبادل بين كل الزملاء من غير أي تمييز</li><li>الأمانة والنزاهة في كل التعاملات</li><li>سرية بيانات الشركة والعملاء والزملاء</li><li>الالتزام بمواعيد الشغل والقوانين الداخلية</li><li>تجنب تضارب المصالح وإبلاغ الإدارة بأي حالة</li><li>الحفاظ على ممتلكات الشركة وترشيد استخدامها</li><li>الإبلاغ عن أي مخالفة عن طريق الموارد البشرية</li></ul>`,
-  contact:`<b>أرقام مهمة (أرقام تجريبية):</b><ul><li>الموارد البشرية: <a href="tel:0100000101">0100 000 0101</a> (داخلي 101)</li><li>الأمن: <a href="tel:0100000102">0100 000 0102</a> (داخلي 102)</li><li>العيادة: <a href="tel:0100000103">0100 000 0103</a> (داخلي 103)</li><li>الصيانة: <a href="tel:0100000104">0100 000 0104</a> (داخلي 104)</li><li>الـ IT (الدعم الفني): <a href="tel:0100000105">0100 000 0105</a> (داخلي 105)</li></ul>`,
-  places:`<b>أماكن هتحتاجها (بيانات تجريبية):</b><ul><li><b>العيادة:</b> الدور الأرضي، جنب البوابة الرئيسية</li><li><b>المطعم:</b> الدور الأول في المبنى الإداري</li><li><b>البوفيه:</b> الدور الأرضي جنب الاستقبال، وبوفيه تاني جنب صالة الإنتاج</li><li><b>أماكن التدخين:</b> الفناء الخلفي جنب البوابة رقم 2 بس، والتدخين ممنوع جوه المباني</li></ul>`,
+  contact:`<b>أرقام مهمة:</b><ul><li>الموارد البشرية: <a href="tel:01060150042">0106 015 0042</a> (داخلي 753 و 774)</li><li>الأمن: داخلي 719 و 721</li><li>العيادة: داخلي 730</li><li>الصيانة: داخلي 770</li><li>الـ IT (الدعم الفني): داخلي 777</li></ul>`,
+  places:`<b>أماكن هتحتاجها:</b><ul><li><b>العيادة:</b> الدور الأرضي، داخل صالة الإنتاج بجوار باب الحديقة</li><li><b>المطعم:</b> الدور الأول</li><li><b>البوفيه:</b> الدور الأرضي أمام ماكينة الـ ATM</li><li><b>البوفيه الإداري:</b> الدور الأول بجانب غرفة الاجتماعات (Show Room)</li><li><b>أماكن التدخين:</b> غرفة التدخين فقط، والتدخين ممنوع داخل المصنع</li></ul>`,
   safety:`<b>تعليمات السلامة:</b><ul><li>لبس معدات الوقاية المناسبة لمكانك طول وقت الشغل</li><li>ممنوع التدخين خارج الأماكن المخصصة</li><li>خلي ممرات الطوارئ ومخارج الحريق فاضية دايماً</li><li>اعرف مكان طفايات الحريق وإزاي تستخدمها</li><li>أي ماكينة فيها عطل، وقّفها وبلغ الصيانة فوراً</li><li>في حالة الحريق: اضغط الإنذار واخرج على نقطة التجمع ومتستخدمش الأسانسير</li><li>أي إصابة بلغ العيادة والمشرف على طول</li></ul>`,
-  mission:`<b>نبذة عن الشركة</b><br>تأسست شركة XYZ عام <b>2010</b>، وتضم اليوم أكثر من <b>6000</b> عامل يعملون بروح الفريق الواحد.<br><br><b>الفروع (4 فروع):</b><ul><li>داخل جمهورية مصر العربية: الإسكندرية والقاهرة</li><li>خارج مصر: لندن وتركيا</li></ul><b>الرؤية</b><br>أن نكون الشركة الرائدة في مجال عملنا على المستويين الإقليمي والعالمي، ونرسّخ معايير جديدة للجودة والابتكار، ونبني بيئة عمل تصنع قادة المستقبل وتُمكّن كل فرد من تحقيق أقصى إمكاناته.<br><br><b>الرسالة</b><br>نلتزم بتقديم منتجات وخدمات استثنائية تفوق توقعات عملائنا، من خلال فريق عمل محترف وشغوف، وقيم راسخة من النزاهة والالتزام والتعاون والتحسين المستمر، لنحقق نموًا مستدامًا ونصنع قيمة حقيقية لعملائنا وعامليننا ومجتمعنا.`
+  mission:`<b>نبذة عن الشركة</b><br>تأسست شركة <b>روبيرد</b> عام <b>2006</b>، وتضم اليوم أكثر من <b>6000</b> عامل يعملون بروح الفريق الواحد.<br><br><b>الفروع (4 فروع):</b><ul><li>داخل جمهورية مصر العربية: الإسكندرية والقاهرة</li><li>خارج مصر: لندن وتركيا</li></ul><b>الرؤية</b><br>نطمح إلى أن نكون علامة عالمية رائدة ومتفرّدة، تُعرف بروحها الريادية وابتكارها ومكانتها المحترمة في صناعة النسيج، وأن نكون الشريك الأمثل الذي تعتمد عليه كبرى علامات الأزياء في تقديم الحلول.<br><br><b>الرسالة</b><ul><li>تحقيق أعلى مستويات الرضا لدى العملاء والموردين والعاملين</li><li>المساهمة في تنمية الاقتصاد الوطني بتوفير فرص عمل في قطاع النسيج</li><li>الوفاء بتوقعات العملاء في الوقت المناسب من خلال نهج إنتاجي مرن</li><li>تحفيز العاملين والشركاء باستمرار على مزيد من الابتكار والتطوير والنجاح بدعم من أكاديمية فاتح تكستيل</li><li>تطبيق ممارسات مستدامة ومبتكرة تواكب التحول الرقمي</li></ul>`,
 },
 en:{
-  dir:"ltr", langBtn:"عربي", title:"HR Assistant", subtitle:"XYZ Company",
+  dir:"ltr", langBtn:"عربي", title:"HR Assistant", subtitle:"RUBYRED Company",
   placeholder:"Type your question here...", send:"Send",
   foot:"Answers are for guidance. For full details, contact HR.",
   chips:{leave:"Leave balance", hours:"Working hours", breaks:"Break times", bonus:"Yearly bonus date",
     reeval:"Re-evaluation", sat:"Saturday overtime", daily:"Daily overtime", places:"Places you'll need",
     ethics:"Code of ethics", contact:"Contacts", safety:"Safety instructions", mission:"About the company"},
-  welcome:"Welcome to <b>XYZ</b> 👋<br>I'm the HR assistant. Ask me about leaves, schedules, overtime, bonus and more, or pick a topic from the buttons above.",
+  welcome:"Welcome to <b>RUBYRED</b> 👋<br>I'm the HR assistant. Ask me about leaves, schedules, overtime, bonus and more, or pick a topic from the buttons above.",
   fallback:"I'm not sure I got that 🤔 Try a topic from the buttons above, or ask about: leaves, working hours, breaks, bonus, re-evaluation, overtime, places you'll need, about the company.",
   greet:"Hello! How can I help you?",
   hours:`<b>Working hours:</b><ul><li>Sunday to Thursday: <b>8:00 AM</b> to <b>5:30 PM</b></li><li>Saturday: day off, and if you are asked to work it is <b>8:00 AM</b> to <b>4:00 PM</b></li><li>Friday: weekly day off</li></ul>`,
@@ -175,10 +177,10 @@ en:{
   satRes:(s,v)=>`Saturday overtime for a salary of <b>${s}</b>:<span class="big">${v}</span>`,
   dailyRes:(s,a,b,v)=>`Daily overtime for a salary of <b>${s}</b>:<ul><li>Day part (× 1.5 × 1.35): <b>${a}</b></li><li>Night part (× 1.7): <b>${b}</b></li></ul>Total:<span class="big">${v}</span>`,
   ethics:`<b>Code of ethics:</b><ul><li>Respect every colleague, with no discrimination</li><li>Act with honesty and integrity</li><li>Keep company, client and colleague data confidential</li><li>Follow working hours and internal policies</li><li>Avoid conflicts of interest and report any case</li><li>Protect company property and use it responsibly</li><li>Report violations through HR</li></ul>`,
-  contact:`<b>Important numbers (demo):</b><ul><li>HR: <a href="tel:0100000101">0100 000 0101</a> (ext. 101)</li><li>Security: <a href="tel:0100000102">0100 000 0102</a> (ext. 102)</li><li>Clinic: <a href="tel:0100000103">0100 000 0103</a> (ext. 103)</li><li>Maintenance: <a href="tel:0100000104">0100 000 0104</a> (ext. 104)</li><li>IT support: <a href="tel:0100000105">0100 000 0105</a> (ext. 105)</li></ul>`,
-  places:`<b>Places you'll need (demo data):</b><ul><li><b>Clinic:</b> ground floor, next to the main gate</li><li><b>Restaurant:</b> first floor of the administration building</li><li><b>Buffet:</b> ground floor next to reception, and a second one next to the production hall</li><li><b>Smoking areas:</b> back yard next to Gate 2 only; smoking is not allowed inside buildings</li></ul>`,
+  contact:`<b>Important numbers:</b><ul><li>HR: <a href="tel:01060150042">0106 015 0042</a> (ext. 753 and 774)</li><li>Security: ext. 719 and 721</li><li>Clinic: ext. 730</li><li>Maintenance: ext. 770</li><li>IT support: ext. 777</li></ul>`,
+  places:`<b>Places you'll need:</b><ul><li><b>Clinic:</b> ground floor, inside the production hall next to the garden door</li><li><b>Restaurant:</b> first floor</li><li><b>Buffet:</b> ground floor, in front of the ATM machine</li><li><b>Executive buffet:</b> first floor, next to the meeting room (Show Room)</li><li><b>Smoking area:</b> the smoking room only; smoking is not allowed inside the factory</li></ul>`,
   safety:`<b>Safety instructions:</b><ul><li>Wear the protective equipment required for your area at all times</li><li>No smoking outside designated areas</li><li>Keep emergency routes and fire exits clear</li><li>Know where fire extinguishers are and how to use them</li><li>If a machine is faulty, stop it and call Maintenance immediately</li><li>In a fire: press the alarm, go to the assembly point, and never use elevators</li><li>Report any injury to the clinic and your supervisor right away</li></ul>`,
-  mission:`<b>About the company</b><br>XYZ was founded in <b>2010</b> and today brings together more than <b>6000</b> workers united by one team spirit.<br><br><b>Branches (4):</b><ul><li>In Egypt: Alexandria and Cairo</li><li>Outside Egypt: London and Turkey</li></ul><b>Our vision</b><br>To be the leading company in our field, regionally and globally, setting new standards for quality and innovation, and building a workplace that shapes future leaders and empowers every person to reach their full potential.<br><br><b>Our mission</b><br>To deliver exceptional products and services that exceed our customers' expectations, through a professional and passionate team and firm values of integrity, commitment, teamwork and continuous improvement, achieving sustainable growth and creating real value for our customers, our workers and our community.`
+  mission:`<b>About the company</b><br><b>RUBYRED</b> was founded in <b>2006</b> and today brings together more than <b>6000</b> workers united by one team spirit.<br><br><b>Branches (4):</b><ul><li>In Egypt: Alexandria and Cairo</li><li>Outside Egypt: London and Turkey</li></ul><b>Our vision</b><br>To be a pioneering and distinctive global brand, recognized for its entrepreneurial spirit, innovation and respected standing in the textile industry, and the solution partner of choice for leading fashion brands.<br><br><b>Our mission</b><ul><li>Achieve the highest satisfaction among customers, suppliers and employees</li><li>Contribute to national development by creating jobs in the textile sector</li><li>Meet customer expectations on time through a flexible production approach</li><li>Keep encouraging employees and partners toward more innovation, growth and success, supported by the Fetih Tekstil Academy</li><li>Apply sustainable, innovative practices that keep pace with digital transformation</li></ul>`
 }};
 
 /* ================= HELPERS ================= */
