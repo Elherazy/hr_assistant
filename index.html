@@ -100,7 +100,7 @@ button:focus-visible{outline:2px solid #ff8a98; outline-offset:2px}
 <div class="app">
   <header>
     <div class="brand">
-      <div class="logo"><img src="Pic/logooo.png" alt="RUBYRED" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><svg style="display:none" viewBox='0 0 48 48' xmlns='http://www.w3.org/2000/svg' role='img' aria-label='RUBYRED'><rect width='48' height='48' rx='12' fill='#0c0b0d'/><rect x='1' y='1' width='46' height='46' rx='11' fill='none' stroke='#b3172b' stroke-opacity='.55' stroke-width='1.5'/><path d='M16 33 V9 H25 A7.5 7.5 0 0 1 25 24 H16' fill='none' stroke='#ffffff' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/><path d='M25 24 L33 33' stroke='#e0243a' stroke-width='5.5' stroke-linecap='round'/><text x='24' y='43' text-anchor='middle' font-family='Segoe UI,Arial,sans-serif' font-size='6.4' font-weight='800' letter-spacing='.9' fill='#ffffff'>RUBYRED</text></svg></div>
+      <div class="logo"><img id="logoImg" alt="RUBYRED"><svg style="display:none" viewBox='0 0 48 48' xmlns='http://www.w3.org/2000/svg' role='img' aria-label='RUBYRED'><rect width='48' height='48' rx='12' fill='#0c0b0d'/><rect x='1' y='1' width='46' height='46' rx='11' fill='none' stroke='#b3172b' stroke-opacity='.55' stroke-width='1.5'/><path d='M16 33 V9 H25 A7.5 7.5 0 0 1 25 24 H16' fill='none' stroke='#ffffff' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/><path d='M25 24 L33 33' stroke='#e0243a' stroke-width='5.5' stroke-linecap='round'/><text x='24' y='43' text-anchor='middle' font-family='Segoe UI,Arial,sans-serif' font-size='6.4' font-weight='800' letter-spacing='.9' fill='#ffffff'>RUBYRED</text></svg></div>
       <div><h1 id="title"></h1><p id="subtitle"></p></div>
     </div>
     <button id="langBtn" type="button"></button>
@@ -115,6 +115,25 @@ button:focus-visible{outline:2px solid #ff8a98; outline-offset:2px}
 </div>
 
 <script>
+/* ================= LOGO ================= */
+/* بيجرب أكتر من اسم ومكان للصورة، ولو مفيش ولا واحد بيظهر اللوجو البديل */
+(function(){
+  const img=document.getElementById("logoImg");
+  const paths=[];
+  ["Pic/","pic/","PIC/",""].forEach(dir=>{
+    ["logooo.png","logooo.PNG","logooo.jpg","logooo.jpeg","logooo.webp","logooo.svg","logooo.png.png"]
+      .forEach(file=>paths.push(dir+file));
+  });
+  let i=0;
+  img.onerror=()=>{
+    if(++i<paths.length){ img.src=paths[i]; return; }
+    img.style.display="none";
+    img.nextElementSibling.style.display="block";
+  };
+  img.onload=()=>{ document.querySelector('link[rel="icon"]').href=paths[i]; };
+  img.src=paths[0];
+})();
+
 /* ================= TEXTS ================= */
 const MONTHS = {
   ar:["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"],
@@ -128,10 +147,13 @@ ar:{
   foot:"الإجابات استرشادية، ولأي تفاصيل أكتر كلم الموارد البشرية.",
   chips:{leave:"رصيد الإجازات", hours:"ساعات العمل", breaks:"فترات البريك", bonus:"موعد البونص السنوي",
     reeval:"إعادة التقييم", sat:"أوفر تايم السبت", daily:"الأوفر تايم اليومي", places:"أماكن هتحتاجها",
-    ethics:"ميثاق الأخلاقيات", contact:"أرقام التليفونات", safety:"تعليمات السلامة", mission:"نبذة عن الشركة"},
+    ethics:"ميثاق الأخلاقيات", contact:"أرقام التليفونات", safety:"تعليمات السلامة", mission:"نبذة عن الشركة",
+    finger:"نسيان البصمة", permit:"تأخير أو خروج بدري"},
   welcome:"أهلاً بيك في شركة <b>روبيرد</b> 👋<br>أنا مساعد الموارد البشرية. اسألني عن الإجازات، المواعيد، الأوفر تايم، البونص وأي حاجة تانية، أو اختار من الأزرار اللي فوق.",
   fallback:"مش متأكد إني فهمت قصدك 🤔 جرب تختار موضوع من الأزرار اللي فوق، أو اسأل عن: الإجازات، ساعات الشغل، البريك، البونص، التقييم، الأوفر تايم، الأماكن اللي هتحتاجها، نبذة عن الشركة.",
   greet:"أهلاً وسهلاً! أقدر أساعدك في إيه؟",
+  finger:`<b>في حالة نسيان البصمة:</b><ul><li>اطلب من مديرك <b>ورقة بيان عذر</b></li><li>اكتب فيها بياناتك وميعاد البصمة المفقودة (دخول أو خروج)</li><li>خلي مديرك يوقع عليها</li><li>توجه بيها إلى <b>قسم الموارد البشرية</b></li></ul>`,
+  permit:`<b>لو هتوصل بعد 8:00 ص أو هتخرج قبل ميعاد الخروج الرسمي:</b><ul><li>اطلب من مديرك <b>ورقة إذن دخول أو خروج</b> حسب طلبك</li><li>خلي مديرك يوقع عليها</li><li>توجه بيها إلى <b>قسم الموارد البشرية</b></li></ul>`,
   hours:`<b>مواعيد العمل:</b><ul><li>من الأحد للخميس: من <b>8:00 ص</b> لحد <b>5:30 م</b></li><li>السبت: إجازة، ولو اتطلب منك تشتغل بيكون من <b>8:00 ص</b> لحد <b>4:00 م</b></li><li>الجمعة: إجازة أسبوعية</li></ul>`,
   breaks:`<b>فترات البريك:</b><ul><li>البريك الأول: الساعة <b>11:35 ص</b> لمدة <b>45 دقيقة</b></li><li>البريك التاني: الساعة <b>2:45 م</b> لمدة <b>20 دقيقة</b></li></ul>`,
   askMonth:"اتعينت في أنهي شهر؟", askSalary:"المرتب بتاعك كام؟ اكتبه كرقم (مثلاً 12000)",
@@ -158,10 +180,13 @@ en:{
   foot:"Answers are for guidance. For full details, contact HR.",
   chips:{leave:"Leave balance", hours:"Working hours", breaks:"Break times", bonus:"Yearly bonus date",
     reeval:"Re-evaluation", sat:"Saturday overtime", daily:"Daily overtime", places:"Places you'll need",
-    ethics:"Code of ethics", contact:"Contacts", safety:"Safety instructions", mission:"About the company"},
+    ethics:"Code of ethics", contact:"Contacts", safety:"Safety instructions", mission:"About the company",
+    finger:"Missed fingerprint", permit:"Late arrival or early exit"},
   welcome:"Welcome to <b>RUBYRED</b> 👋<br>I'm the HR assistant. Ask me about leaves, schedules, overtime, bonus and more, or pick a topic from the buttons above.",
   fallback:"I'm not sure I got that 🤔 Try a topic from the buttons above, or ask about: leaves, working hours, breaks, bonus, re-evaluation, overtime, places you'll need, about the company.",
   greet:"Hello! How can I help you?",
+  finger:`<b>If you forget to fingerprint:</b><ul><li>Ask your manager for an <b>excuse form</b></li><li>Fill in your details and the time of the missing fingerprint (in or out)</li><li>Get your manager's signature</li><li>Take it to the <b>HR department</b></li></ul>`,
+  permit:`<b>If you arrive after 8:00 AM or leave before the official end time:</b><ul><li>Ask your manager for an <b>entry or exit permission form</b>, depending on your request</li><li>Get your manager's signature</li><li>Take it to the <b>HR department</b></li></ul>`,
   hours:`<b>Working hours:</b><ul><li>Sunday to Thursday: <b>8:00 AM</b> to <b>5:30 PM</b></li><li>Saturday: day off, and if you are asked to work it is <b>8:00 AM</b> to <b>4:00 PM</b></li><li>Friday: weekly day off</li></ul>`,
   breaks:`<b>Break times:</b><ul><li>First break: <b>11:35 AM</b> for <b>45 minutes</b></li><li>Second break: <b>2:45 PM</b> for <b>20 minutes</b></li></ul>`,
   askMonth:"Which month did you join?", askSalary:"What is your salary? Type it as a number (e.g. 12000)",
@@ -327,6 +352,8 @@ function salaryDone(type,s){
 /* ================= INTENTS ================= */
 const INTENTS = [
   {id:"ot",      kw:["اوفر","اضافي","overtime"," ot ","extra pay"]},
+  {id:"finger",  kw:["بصم","fingerprint","punch"]},
+  {id:"permit",  kw:["متاخر","تاخير","اتاخر","اذن","خروج بدري","اخرج بدري","امشي بدري","قبل ميعاد","قبل معاد"," late "," early","permission"]},
   {id:"places",  kw:["فين","مكان","اماكن","موقع","مطعم","بوفيه","كافيتريا","تدخين","مدخنين","where","location","restaurant","buffet","cafeteria","canteen","smoking"]},
   {id:"leave",   kw:["اجاز","رصيد","leave","vacation","balance","annual","days off"]},
   {id:"breaks",  kw:["بريك","استراح","راحه","فطار","غدا","break","lunch","rest"]},
@@ -349,6 +376,8 @@ function run(id, n){
   switch(id){
     case "ot":
       if(n.includes("سبت")||n.includes("saturday")) startSalary("sat"); else startSalary("daily"); break;
+    case "finger": say(t("finger")); break;
+    case "permit": say(t("permit")); break;
     case "leave": startLeave(); break;
     case "breaks": say(t("breaks")); break;
     case "bonus": startMonthFlow("bonus"); break;
