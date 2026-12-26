@@ -452,5 +452,75 @@ $("form").onsubmit=e=>{ e.preventDefault(); const v=$("input").value; $("input")
 
 renderStatic(); resetChat();
 </script>
+
+  <style>
+#myBalBtn{margin:12px 14px 0;padding:13px;flex:0 0 auto;background:#fff;color:var(--red);
+  border:2px solid var(--red2);border-radius:12px;font:inherit;font-size:16px;font-weight:700;cursor:pointer}
+.emp{display:block;line-height:2}
+.days{display:block;margin-top:10px;padding:12px;text-align:center;background:var(--red);border-radius:12px;color:#fff}
+.days strong{display:block;font-size:38px;line-height:1.3}
+</style>
+
+<script>
+/* حط هنا لينك Apps Script (بينتهي بـ /exec) */
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyM0z2nVuJL49wnQocqKXBnZGH_vjg-A8YI_g5oswrAzq0c6Kvfac06CqkoV-GLdvqSxQ/exec";
+
+const BAL = {
+  ar:{btn:"رصيد إجازاتي", ask:"ادخل كود العامل (ID)", bad:"اكتب الكود بأرقام ومن غير مسافات.",
+      none:"مفيش عامل بالكود ده. راجعه واكتبه تاني.", err:"مقدرتش أوصل للبيانات. جرب تاني أو كلم الموارد البشرية.",
+      code:"الكود", name:"الاسم", dep:"القسم", job:"الوظيفة", days:"رصيد إجازاتك", unit:"يوم", empty:"غير مسجل"},
+  en:{btn:"My leave balance", ask:"Enter your employee code (ID)", bad:"Type the code with digits and no spaces.",
+      none:"No employee has this code. Check it and try again.", err:"I couldn't reach the data. Try again or contact HR.",
+      code:"Code", name:"Name", dep:"Department", job:"Job", days:"Your leave balance", unit:"days", empty:"Not recorded"}
+};
+
+const myBtn = document.createElement("button");
+myBtn.id = "myBalBtn"; myBtn.type = "button";
+$("chips").before(myBtn);
+
+let session = 0;
+function startMyBalance(){ pending = {step:"code"}; say(BAL[lang].ask); }
+myBtn.onclick = () => { addUser(BAL[lang].btn); queue = queue.then(startMyBalance); };
+
+async function lookupCode(code){
+  pending = null;
+  const mine = session, L = BAL[lang];
+  say("⏳");
+  let data = null;
+  try{
+    const r = await fetch(SCRIPT_URL + "?code=" + encodeURIComponent(code));
+    data = await r.json();
+  }catch(e){ console.error(e); }
+  if(mine !== session) return;
+  if(data && data.ok){
+    const e = data.employee, v = x => esc(String(x || "-"));
+    const has = String(e.balance).trim() !== "";
+    say(`<span class="emp">${L.code}: <b>${v(e.code)}</b><br>${L.name}: <b>${v(e.name)}</b><br>
+      ${L.dep}: <b>${v(e.department)}</b><br>${L.job}: <b>${v(e.job)}</b></span>
+      <span class="days">${L.days}<strong>${has ? esc(String(e.balance)) : L.empty}</strong>${has ? L.unit : ""}</span>`);
+  } else if(data && data.error === "not_found"){
+    pending = {step:"code"}; say(L.none);
+  } else say(L.err);
+}
+
+const oldHandle = handle;
+handle = function(text){
+  const raw = text.trim(); if(!raw) return;
+  const n = norm(raw);
+  if(n.includes("رصيد اجازاتي") || n.includes("my leave balance")){ addUser(raw); startMyBalance(); return; }
+  if(pending && pending.step === "code"){
+    const code = westernDigits(raw);
+    if(/\d/.test(code) && !/\s/.test(code)){ addUser(raw); lookupCode(code); return; }
+    if(!detect(n)){ addUser(raw); say(BAL[lang].bad); return; }
+    pending = null;
+  }
+  oldHandle(text);
+};
+
+const oldRender = renderStatic;
+renderStatic = function(){ session++; oldRender(); myBtn.textContent = BAL[lang].btn; };
+myBtn.textContent = BAL[lang].btn;
+</script>
+  
 </body>
 </html>
